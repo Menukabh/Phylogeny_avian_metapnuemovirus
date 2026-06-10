@@ -1,0 +1,29 @@
+#!/bin/bash
+#SBATCH --account=PAS0471
+#SBATCH --time=03:00:00
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=4G
+#SBATCH --output=slurm-metapneumovirus_download_%j.output
+
+## Bash strict settings
+set -euo pipefail
+
+# Load conda env
+module load miniconda3/24.1.2-py310
+conda activate /fs/ess/PAS0471/jelmer/conda/entrez-direct/
+
+echo "Start to download metapneumovirus genome from NCBI"
+date
+
+## Download the dataset from NCBI of the metapneumovirus genome
+esearch -db nucleotide \
+  -query '"avian metapneumovirus"' \
+| efetch -format fasta > data/aMPV_G_raw.fasta
+
+# Download the metadata in Genbank format
+esearch -db nucleotide \
+  -query '"avian metapneumovirus"' \
+| efetch -format gb > data/aMPV_G_raw.gb
+
+echo "Done with script"
+date
