@@ -10,7 +10,7 @@ fasta_ids <- names(fasta)
 meta_filtered <- metadata %>%
   filter(accession %in% fasta_ids)
 
-write_xlsx(meta_filtered, "results/avian_meta/complete_G/avian_meta_filetered.xlsx")
+write_xlsx(meta_filtered, "results/avian_meta/complete_seqeunce/complete_genome_meta.xlsx")
 
 ## Now combine this data with the fasta header to get the genotype info
 metadata <- read_tsv("data/avianmeta_only/metadata.tsv", show_col_types = FALSE)
