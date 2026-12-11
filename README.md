@@ -1,4 +1,5 @@
 # Create the whole genome and G gene phylogenetic tree of Avian metapneumovirus
+The link to the manuscript is <http://mdpi.com/1999-4915/18/7/781>
 
 ```bash
 #Use Jelmers entrez direct conda env
